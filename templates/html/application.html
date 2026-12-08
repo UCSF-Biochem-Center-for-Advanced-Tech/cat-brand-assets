@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CAT Application Starter</title>
+  <link rel="stylesheet" href="../../styles/cat-theme.css">
+
+</head>
+<body>
+
+<a class="cat-skip" href="#main">Skip to content</a>
+<header class="cat-top">
+  <div class="cat-wrap">
+    <strong>CAT Application</strong>
+    <nav class="cat-nav" aria-label="Page"><a href="#request">Draft</a> <a href="#summary">Summary</a></nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<section class="cat-hero">
+  <div class="cat-wrap">
+
+    <h1>Request Workspace</h1>
+    <p>Build a local draft using example values. Closing the page clears the draft.</p>
+
+  </div>
+</section>
+<div class="cat-wrap cat-main cat-split">
+  <section class="cat-card" id="request">
+    <h2>Request Draft</h2>
+    <form id="draft">
+      <div class="cat-field">
+        <label class="cat-label" for="title">Request Title</label>
+        <input id="title" required maxlength="80" placeholder="Example project">
+      </div>
+      <div class="cat-field">
+        <label class="cat-label" for="service">Service</label>
+        <select id="service" required><option value="">Choose a service</option><option>Library preparation</option><option>Sequencing</option><option>Bioinformatics</option><option>Self-service</option></select>
+      </div>
+      <div class="cat-actions cat-no-print">
+        <button class="cat-button" type="submit" disabled>Preview Draft</button>
+        <button class="cat-button cat-button--secondary" type="reset">Clear</button>
+      </div>
+      <noscript><p>Draft preview requires JavaScript.</p></noscript>
+    </form>
+  </section>
+  <section class="cat-card" id="summary">
+    <h2>Draft Summary</h2>
+    <p id="draft-result" role="status">No draft preview yet.</p>
+  </section>
+</div>
+</main>
+<script>
+  const form = document.querySelector('#draft');
+  const result = document.querySelector('#draft-result');
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const title = document.querySelector('#title');
+    const cleanTitle = title.value.trim();
+    if (!cleanTitle) {
+      title.value = '';
+      title.reportValidity();
+      return;
+    }
+    const service = document.querySelector('#service').value;
+    result.textContent = `${cleanTitle} · ${service}`;
+  });
+  form.addEventListener('reset', () => {
+    result.textContent = 'No draft preview yet.';
+  });
+  form.querySelector('[type="submit"]').disabled = false;
+</script>
+</body>
+</html>

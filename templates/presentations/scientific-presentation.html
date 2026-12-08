@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CAT Scientific Presentation Starter</title>
+  <link rel="stylesheet" href="../../styles/cat-theme.css">
+  <style>
+.deck { display: grid; gap: var(--cat-space-6); padding-block: var(--cat-space-6); }
+.slide { aspect-ratio: 16 / 9; background: var(--cat-white); border-top: 0.35rem solid var(--cat-navy); padding: clamp(1.25rem, 5vw, 4rem); }
+.slide-cover { color: var(--cat-white); background: var(--cat-navy); display: grid; align-content: center; justify-items: start; }
+.slide h2 { font-size: clamp(1.65rem, 4vw, 3rem); }
+@media (max-width: 44rem) { .slide { aspect-ratio: auto; } }
+@page { size: 12.8in 7.2in; margin: 0; }
+@media print {
+  .deck { display: block; max-inline-size: none; padding: 0; }
+  .slide { min-block-size: 7.2in; aspect-ratio: auto; break-after: page; padding: 0.65in; }
+  .slide:last-child { break-after: auto; }
+  .slide-cover { background: white; color: black; }
+}
+</style>
+</head>
+<body>
+
+<a class="cat-skip" href="#main">Skip to slides</a>
+<header class="cat-top cat-no-print"><div class="cat-wrap">
+  <strong>Scientific Presentation Starter</strong>
+  <nav class="cat-nav" aria-label="Slides"><a href="#cover">Cover</a><a href="#methods">Methods</a><a href="#results">Results</a><a href="#limitations">Limitations</a></nav>
+</div></header>
+<main id="main" tabindex="-1" class="cat-wrap deck">
+  <section class="slide slide-cover" id="cover">
+    <p>Center for Advanced Technology</p>
+    <h1>[Scientific Presentation Title]</h1>
+    <p>[Presenter · Affiliation · Date]</p>
+    <p class="cat-logo-slot">Approved CAT Logo Placement</p>
+  </section>
+  <section class="slide" id="methods">
+    <h2>Study Design and Methods</h2>
+    <div class="cat-grid">
+      <div><h3>Question</h3><p>[State the research question and scope.]</p></div>
+      <div><h3>Measurement</h3><p>[Describe groups, endpoint, units and time period.]</p></div>
+    </div>
+    <p class="cat-note">[Protocol or dataset identifier and sample sizes.]</p>
+  </section>
+  <section class="slide" id="results">
+    <h2>Recovery by Group</h2>
+    <figure aria-labelledby="chart-title">
+  <figcaption id="chart-title">Illustrative Recovery by Group</figcaption>
+  <p class="cat-note">Recovery (%) on a zero-based scale from 0 to 100. Synthetic group-level values.</p>
+  <ul class="cat-chart" role="list">
+    <li><span>Group A</span><span class="cat-bar" style="--value: 74%" aria-hidden="true"></span><strong>74%</strong></li>
+    <li><span>Group B</span><span class="cat-bar cat-bar--hatch" style="--value: 62%" aria-hidden="true"></span><strong>62%</strong></li>
+  </ul>
+  <div class="cat-axis" aria-hidden="true"><span><b>0</b><b>50</b><b>100%</b></span></div>
+</figure>
+    <p class="cat-note">Source: synthetic template values. Add sample sizes and uncertainty for scientific results.</p>
+  </section>
+  <section class="slide" id="limitations">
+    <h2>Interpretation and Limitations</h2>
+    <ul>
+      <li>[Summarize what the data support.]</li>
+      <li>[Explain an important source of uncertainty.]</li>
+      <li>[Identify the next question or action.]</li>
+    </ul>
+  </section>
+</main>
+
+</body>
+</html>

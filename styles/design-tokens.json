@@ -1,0 +1,56 @@
+{
+  "version": "1.0.0",
+  "cssPrefix": "cat",
+  "tokens": {
+    "navy": "#052049",
+    "cta": "#006BE9",
+    "teal": "#0E5258",
+    "warning": "#FEB80A",
+    "white": "#FFFFFF",
+    "canvas": "#F2F3F4",
+    "line": "#E1E3E5",
+    "muted": "#506380",
+    "black": "#000000",
+    "font-sans": "\"Helvetica Neue\", Arial, sans-serif",
+    "font-display": "Granjon, Garamond, Georgia, serif",
+    "text-small": "0.875rem",
+    "text-body": "1rem",
+    "text-h3": "1.25rem",
+    "text-h2": "clamp(1.5rem, 3vw, 2rem)",
+    "text-h1": "clamp(2rem, 5vw, 3.5rem)",
+    "leading": "1.55",
+    "leading-heading": "1.13",
+    "space-1": "0.25rem",
+    "space-2": "0.5rem",
+    "space-3": "0.75rem",
+    "space-4": "1rem",
+    "space-5": "1.5rem",
+    "space-6": "2rem",
+    "space-7": "3rem",
+    "space-8": "4rem",
+    "border": "1px",
+    "radius": "0.375rem",
+    "content": "74rem",
+    "reading": "72ch",
+    "control": "44px",
+    "print-margin": "15mm",
+    "print-text": "10pt"
+  },
+  "roles": {
+    "primary": ["navy", "teal"],
+    "action": "cta",
+    "secondary": ["warning"],
+    "neutrals": ["white", "canvas", "line", "muted", "black"],
+    "typography": {
+      "body": "font-sans",
+      "largeEditorialHeadline": "font-display",
+      "headings": ["text-h1", "text-h2", "text-h3"]
+    },
+    "charts": {
+      "categorical": ["navy", "teal", "cta"],
+      "encodings": ["solid", "diagonal hatch", "dot"],
+      "requirements": ["Direct labels or a shape or pattern", "Units and meaningful scales", "Accessible value table or text equivalent", "Source and uncertainty when applicable"]
+    },
+    "minimumContrast": { "text": 4.5, "largeText": 3, "essentialGraphicsAndControls": 3 }
+  }
+}

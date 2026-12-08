@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CAT Brand Preview</title>
+  <style id="cat-theme">
+:root {
+  color-scheme: light;
+  --cat-navy: #052049;
+  --cat-cta: #006BE9;
+  --cat-teal: #0E5258;
+  --cat-warning: #FEB80A;
+  --cat-white: #FFFFFF;
+  --cat-canvas: #F2F3F4;
+  --cat-line: #E1E3E5;
+  --cat-muted: #506380;
+  --cat-black: #000000;
+  --cat-font-sans: "Helvetica Neue", Arial, sans-serif;
+  --cat-font-display: Granjon, Garamond, Georgia, serif;
+  --cat-text-small: 0.875rem;
+  --cat-text-body: 1rem;
+  --cat-text-h3: 1.25rem;
+  --cat-text-h2: clamp(1.5rem, 3vw, 2rem);
+  --cat-text-h1: clamp(2rem, 5vw, 3.5rem);
+  --cat-leading: 1.55;
+  --cat-leading-heading: 1.13;
+  --cat-space-1: 0.25rem;
+  --cat-space-2: 0.5rem;
+  --cat-space-3: 0.75rem;
+  --cat-space-4: 1rem;
+  --cat-space-5: 1.5rem;
+  --cat-space-6: 2rem;
+  --cat-space-7: 3rem;
+  --cat-space-8: 4rem;
+  --cat-border: 1px;
+  --cat-radius: 0.375rem;
+  --cat-content: 74rem;
+  --cat-reading: 72ch;
+  --cat-control: 44px;
+  --cat-print-margin: 15mm;
+  --cat-print-text: 10pt;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--cat-canvas);
+  color: var(--cat-navy);
+  font: var(--cat-text-body) / var(--cat-leading) var(--cat-font-sans);
+  overflow-wrap: anywhere;
+}
+h1, h2, h3 { margin: 0 0 var(--cat-space-3); line-height: var(--cat-leading-heading); }
+h1 { font-size: var(--cat-text-h1); }
+h2 { font-size: var(--cat-text-h2); }
+h3 { font-size: var(--cat-text-h3); }
+p { margin: 0 0 var(--cat-space-4); max-inline-size: var(--cat-reading); }
+p:last-child, figure:last-child { margin-block-end: 0; }
+a { color: var(--cat-navy); text-underline-offset: 0.18em; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible,
+textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--cat-navy);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--cat-white);
+}
+img, svg { max-inline-size: 100%; block-size: auto; }
+[hidden] { display: none !important; }
+
+.cat-wrap {
+  inline-size: min(calc(100% - 2 * var(--cat-space-5)), var(--cat-content));
+  margin-inline: auto;
+}
+.cat-reading { max-inline-size: var(--cat-reading); }
+.cat-stack > * + * { margin-block-start: var(--cat-space-6); }
+.cat-top { background: var(--cat-white); border-bottom: var(--cat-border) solid var(--cat-line); }
+.cat-top .cat-wrap, .cat-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cat-space-3) var(--cat-space-5);
+  align-items: center;
+}
+.cat-top .cat-wrap { justify-content: space-between; padding-block: var(--cat-space-3); }
+.cat-nav { display: flex; flex-wrap: wrap; column-gap: var(--cat-space-5); align-items: center; }
+.cat-nav a { display: inline-flex; align-items: center; min-block-size: var(--cat-control); color: var(--cat-navy); }
+.cat-hero { background: var(--cat-navy); color: var(--cat-white); padding-block: var(--cat-space-7); }
+.cat-hero a { color: var(--cat-white); }
+.cat-display { font-family: var(--cat-font-display); font-weight: 400; }
+.cat-main { padding-block: var(--cat-space-6) var(--cat-space-8); }
+.cat-section { margin-block-end: var(--cat-space-7); }
+.cat-footer { padding-block: var(--cat-space-5); border-top: var(--cat-border) solid var(--cat-line); }
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: var(--cat-space-4);
+}
+.cat-grid > *, .cat-split > * { min-inline-size: 0; }
+.cat-split { display: grid; grid-template-columns: 2fr 1fr; gap: var(--cat-space-5); }
+.cat-card {
+  background: var(--cat-white);
+  border: var(--cat-border) solid var(--cat-line);
+  border-radius: var(--cat-radius);
+  padding: var(--cat-space-5);
+}
+.cat-note, .cat-meta { color: var(--cat-muted); font-size: var(--cat-text-small); }
+.cat-label { display: block; font-weight: 700; margin-block-end: var(--cat-space-1); }
+.cat-logo-slot {
+  display: inline-block;
+  padding: var(--cat-space-3) var(--cat-space-4);
+  border: var(--cat-border) dashed currentColor;
+  border-radius: var(--cat-radius);
+  font-size: var(--cat-text-small);
+}
+.cat-skip { position: absolute; inset-inline-start: var(--cat-space-4); top: 0; z-index: 1; transform: translateY(-140%); }
+.cat-skip:focus { transform: translateY(0); background: var(--cat-white); padding: var(--cat-space-3); }
+.cat-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--cat-control);
+  padding: var(--cat-space-2) var(--cat-space-4);
+  color: var(--cat-white);
+  background: var(--cat-cta);
+  border: var(--cat-border) solid var(--cat-cta);
+  border-radius: var(--cat-radius);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.cat-button:hover { background: var(--cat-navy); border-color: var(--cat-navy); color: var(--cat-white); }
+.cat-button--secondary { background: var(--cat-white); border-color: var(--cat-navy); color: var(--cat-navy); }
+.cat-field { margin-bottom: var(--cat-space-4); }
+.cat-field :is(input, select, textarea) {
+  inline-size: 100%;
+  min-block-size: var(--cat-control);
+  padding: var(--cat-space-2) var(--cat-space-3);
+  border: var(--cat-border) solid var(--cat-muted);
+  border-radius: var(--cat-radius);
+  background: var(--cat-white);
+  color: var(--cat-navy);
+  font: inherit;
+}
+.cat-field input::placeholder, .cat-field textarea::placeholder { color: var(--cat-muted); opacity: 1; }
+.cat-status { border-inline-start: 0.25rem solid var(--cat-teal); padding-inline-start: var(--cat-space-3); }
+.cat-status:empty { display: none; }
+
+.cat-table-scroll { overflow-x: auto; }
+table { border-collapse: collapse; inline-size: 100%; font-variant-numeric: tabular-nums; }
+caption, figcaption { font-weight: 700; text-align: start; padding-block: var(--cat-space-2); }
+th, td { padding: var(--cat-space-2) var(--cat-space-3); text-align: start; vertical-align: top; border-bottom: var(--cat-border) solid var(--cat-line); }
+thead th { border-bottom-color: var(--cat-muted); }
+.cat-number { text-align: end; }
+figure { margin: 0 0 var(--cat-space-5); }
+.cat-chart {
+  list-style: none;
+  display: grid;
+  gap: var(--cat-space-3);
+  margin: var(--cat-space-3) 0 var(--cat-space-2);
+  padding: 0;
+}
+.cat-chart li, .cat-axis { display: grid; grid-template-columns: minmax(4.9rem, 1fr) minmax(0, 5fr) 4ch; gap: var(--cat-space-2); align-items: center; }
+.cat-chart strong { text-align: end; font-variant-numeric: tabular-nums; }
+.cat-bar {
+  display: block;
+  min-block-size: 1.15rem;
+  inline-size: var(--value);
+  background: var(--cat-navy);
+  border: 1px solid var(--cat-navy);
+}
+.cat-bar--hatch { background: repeating-linear-gradient(135deg, var(--cat-teal) 0 3px, var(--cat-white) 3px 6px); border-color: var(--cat-teal); }
+.cat-axis { color: var(--cat-muted); font-size: var(--cat-text-small); }
+.cat-axis span { grid-column: 2; display: flex; justify-content: space-between; }
+
+@media (max-width: 44rem) {
+  .cat-split { grid-template-columns: 1fr; }
+  .cat-hero { padding-block: var(--cat-space-6); }
+}
+@media (max-width: 30rem) {
+  .cat-wrap { inline-size: calc(100% - 2 * var(--cat-space-4)); }
+  .cat-card { padding: var(--cat-space-4); }
+}
+@page { margin: 15mm; margin: var(--cat-print-margin); }
+@media print {
+  body, .cat-hero, .cat-card { background: var(--cat-white); color: var(--cat-black); }
+  body { font-size: var(--cat-print-text); }
+  .cat-meta, .cat-note, .cat-axis, a, .cat-hero a, .cat-button { color: var(--cat-black); }
+  .cat-button { background: var(--cat-white); border-color: var(--cat-black); }
+  .cat-wrap { inline-size: 100%; max-inline-size: none; }
+  .cat-top { border: 0; }
+  .cat-hero, .cat-main, .cat-footer { padding-block: var(--cat-space-3); }
+  .cat-section { margin-block-end: var(--cat-space-5); }
+  .cat-grid, .cat-split { display: block; }
+  .cat-grid > * + *, .cat-split > * + * { margin-block-start: var(--cat-space-3); }
+  .cat-no-print, .cat-nav, .cat-skip, .cat-logo-slot { display: none !important; }
+  .cat-table-scroll { overflow: visible; }
+  h1 { font-size: 24pt; }
+  h2 { font-size: 16pt; }
+  h3 { font-size: 12pt; }
+  h1, h2, h3, caption, figcaption { break-after: avoid; }
+  thead { display: table-header-group; }
+  tr, figure { break-inside: avoid; }
+  .cat-bar { print-color-adjust: exact; }
+}
+</style>
+  <style>
+.swatches { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(6.7rem, 1fr)); gap: var(--cat-space-3); padding: 0; margin: 0; }
+.swatches li { background: var(--cat-white); padding: var(--cat-space-2); border: 1px solid var(--cat-line); border-radius: var(--cat-radius); }
+.swatches small { display: block; color: var(--cat-muted); }
+.chip { display: block; block-size: 2.2rem; background: var(--swatch); border: 1px solid var(--cat-muted); margin-bottom: var(--cat-space-2); print-color-adjust: exact; }
+.specimen { font-size: var(--cat-text-h2); line-height: var(--cat-leading-heading); }
+@media print { .swatches li { break-inside: avoid; } }
+</style>
+</head>
+<body>
+
+<a class="cat-skip" href="#main">Skip to content</a>
+<header class="cat-top">
+  <div class="cat-wrap">
+    <strong>Center for Advanced Technology</strong>
+    <nav class="cat-nav" aria-label="Page"><a href="#palette">Palette</a> <a href="#type">Typography</a> <a href="#data">Data</a> <a href="#interface">Interface</a></nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<section class="cat-hero">
+  <div class="cat-wrap">
+
+    <h1>CAT Brand Preview</h1>
+    <p>Palette, typography, scientific displays and interface components.</p>
+    <span class="cat-logo-slot">Approved CAT Logo Placement</span>
+  </div>
+</section>
+<div class="cat-wrap cat-main">
+  <section class="cat-section" id="palette">
+    <h2>Color Palette</h2>
+    <ul class="swatches" role="list">
+      <li><span aria-hidden="true" class="chip" style="--swatch:var(--cat-navy)"></span><strong>UCSF Navy</strong><small>#052049</small></li>
+      <li><span aria-hidden="true" class="chip" style="--swatch:var(--cat-cta)"></span><strong>CTA Blue</strong><small>#006BE9</small></li>
+      <li><span aria-hidden="true" class="chip" style="--swatch:var(--cat-teal)"></span><strong>Teal</strong><small>#0E5258</small></li>
+      <li><span aria-hidden="true" class="chip" style="--swatch:var(--cat-warning)"></span><strong>Warning Yellow</strong><small>#FEB80A</small></li>
+      <li><span aria-hidden="true" class="chip" style="--swatch:var(--cat-white)"></span><strong>White</strong><small>#FFFFFF</small></li>
+      <li><span aria-hidden="true" class="chip" style="--swatch:var(--cat-canvas)"></span><strong>Light Gray</strong><small>#F2F3F4</small></li>
+      <li><span aria-hidden="true" class="chip" style="--swatch:var(--cat-line)"></span><strong>Line Gray</strong><small>#E1E3E5</small></li>
+      <li><span aria-hidden="true" class="chip" style="--swatch:var(--cat-muted)"></span><strong>Blue Gray</strong><small>#506380</small></li>
+      <li><span aria-hidden="true" class="chip" style="--swatch:var(--cat-black)"></span><strong>Black</strong><small>#000000</small></li>
+    </ul>
+  </section>
+  <section class="cat-section" id="type">
+    <h2>Typography</h2>
+    <div class="cat-split">
+      <article class="cat-card">
+        <p class="cat-display specimen">Editorial Display Title</p>
+        <h3>Section Heading</h3>
+        <p>Helvetica Neue or Arial supports body copy and interface labels. Granjon or its serif fallback can be used for a large editorial title.</p>
+      </article>
+      <article class="cat-card">
+        <h3>Figure and Table Notes</h3>
+        <p class="cat-note">Use smaller text for source notes, units and qualifications that belong next to a figure or table.</p>
+      </article>
+    </div>
+  </section>
+  <section class="cat-section" id="data">
+    <h2>Scientific Data</h2>
+    <div class="cat-grid">
+      <article class="cat-card"><figure aria-labelledby="chart-title">
+  <figcaption id="chart-title">Illustrative Recovery by Group</figcaption>
+  <p class="cat-note">Recovery (%) on a zero-based scale from 0 to 100. Synthetic group-level values.</p>
+  <ul class="cat-chart" role="list">
+    <li><span>Group A</span><span class="cat-bar" style="--value: 74%" aria-hidden="true"></span><strong>74%</strong></li>
+    <li><span>Group B</span><span class="cat-bar cat-bar--hatch" style="--value: 62%" aria-hidden="true"></span><strong>62%</strong></li>
+  </ul>
+  <div class="cat-axis" aria-hidden="true"><span><b>0</b><b>50</b><b>100%</b></span></div>
+</figure></article>
+      <article class="cat-card"><table>
+  <caption>Synthetic Recovery Values</caption>
+  <thead><tr><th scope="col">Group</th><th scope="col" class="cat-number">Recovery (%)</th><th scope="col">Source</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Group A</th><td class="cat-number">74</td><td>Synthetic example</td></tr>
+    <tr><th scope="row">Group B</th><td class="cat-number">62</td><td>Synthetic example</td></tr>
+  </tbody>
+</table></article>
+    </div>
+  </section>
+  <section class="cat-section cat-no-print" id="interface">
+    <h2>Interface Components</h2>
+    <div class="cat-split">
+      <form class="cat-card" id="filters">
+        <div class="cat-field"><label class="cat-label" for="group">Group</label>
+          <select id="group"><option>All groups</option><option>Group A</option><option>Group B</option></select>
+        </div>
+        <div class="cat-field"><label class="cat-label" for="context">Display Note</label>
+          <input id="context" maxlength="100" placeholder="Optional annotation">
+        </div>
+        <div class="cat-actions">
+          <button class="cat-button" type="submit" disabled>Apply</button>
+          <button class="cat-button cat-button--secondary" type="reset">Reset</button>
+        </div>
+        <noscript><p>The interactive preview requires JavaScript.</p></noscript>
+      </form>
+      <aside class="cat-card" aria-labelledby="selection-heading">
+        <h3 id="selection-heading">Current Selection</h3>
+        <p id="selection" role="status" class="cat-status">All groups selected.</p>
+      </aside>
+    </div>
+  </section>
+</div>
+</main>
+<footer class="cat-footer"><div class="cat-wrap cat-note">Custom CAT templates and components · Synthetic example data</div></footer>
+
+<script>
+  const filters = document.querySelector('#filters');
+  const output = document.querySelector('#selection');
+
+  filters.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const group = document.querySelector('#group').value;
+    const note = document.querySelector('#context').value.trim();
+    output.textContent = note ? `${group} selected. ${note}` : `${group} selected.`;
+  });
+  filters.addEventListener('reset', () => {
+    output.textContent = 'All groups selected.';
+  });
+  filters.querySelector('[type="submit"]').disabled = false;
+</script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CAT Dashboard Starter</title>
+  <link rel="stylesheet" href="../../styles/cat-theme.css">
+
+</head>
+<body>
+
+<a class="cat-skip" href="#main">Skip to content</a>
+<header class="cat-top">
+  <div class="cat-wrap">
+    <strong>CAT Dashboard</strong>
+    <nav class="cat-nav" aria-label="Page"><a href="#records">Records</a></nav>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<section class="cat-hero">
+  <div class="cat-wrap">
+
+    <h1>Run Overview</h1>
+    <p>Synthetic records for demonstrating status filtering.</p>
+
+  </div>
+</section>
+<div class="cat-wrap cat-main cat-stack">
+  <section class="cat-grid" aria-label="Run totals">
+    <article class="cat-card"><h2>All Runs</h2><p>3</p></article>
+    <article class="cat-card"><h2>Complete</h2><p>2</p></article>
+    <article class="cat-card"><h2>Pending</h2><p>1</p></article>
+  </section>
+  <section class="cat-card" id="records">
+    <h2>Run Records</h2>
+    <div class="cat-field cat-no-print">
+      <label class="cat-label" for="status">Status</label>
+      <select id="status" disabled><option value="all">All statuses</option><option>Complete</option><option>Pending</option><option>Failed</option></select>
+      <noscript><p>Filtering requires JavaScript. All records are shown.</p></noscript>
+    </div>
+    <p id="count" role="status" class="cat-note"></p>
+    <table>
+      <caption>Synthetic Run Records</caption>
+      <thead><tr><th scope="col">Run</th><th scope="col">Status</th><th scope="col" class="cat-number">Samples</th></tr></thead>
+      <tbody>
+        <tr data-status="Complete"><th scope="row">Example 01</th><td>Complete</td><td class="cat-number">12</td></tr>
+        <tr data-status="Pending"><th scope="row">Example 02</th><td>Pending</td><td class="cat-number">8</td></tr>
+        <tr data-status="Complete"><th scope="row">Example 03</th><td>Complete</td><td class="cat-number">16</td></tr>
+        <tr id="empty" hidden><td colspan="3">No runs match this status.</td></tr>
+      </tbody>
+    </table>
+  </section>
+</div>
+</main>
+<script>
+  const filter = document.querySelector('#status');
+  const rows = [...document.querySelectorAll('[data-status]')];
+  const empty = document.querySelector('#empty');
+  const count = document.querySelector('#count');
+
+  function showMatchingRows() {
+    let visible = 0;
+    for (const row of rows) {
+      row.hidden = filter.value !== 'all' && row.dataset.status !== filter.value;
+      if (!row.hidden) visible += 1;
+    }
+    empty.hidden = visible !== 0;
+    count.textContent = `${visible} of ${rows.length} runs shown.`;
+  }
+
+  filter.disabled = false;
+  filter.addEventListener('change', showMatchingRows);
+  showMatchingRows();
+</script>
+</body>
+</html>
