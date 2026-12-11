@@ -4,12 +4,16 @@ Reusable implementation assets for the UCSF Center for Advanced Technology (CAT)
 
 | Location | Start here |
 | --- | --- |
-| [styles](styles) | [Shared CSS](styles/cat-theme.css) and [design tokens](styles/design-tokens.json) |
+| [styles](styles) | [Shared CSS](styles/cat-theme.css), [design tokens](styles/design-tokens.json), and [24-series plot palette](styles/plot-series.json) |
 | [templates/html](templates/html) | [Scientific report](templates/html/scientific-report.html), [website](templates/html/website.html), [dashboard](templates/html/dashboard.html), and [application](templates/html/application.html) |
 | [templates/presentations](templates/presentations) | [Editable HTML scientific deck](templates/presentations/scientific-presentation.html) and [slide notes](templates/presentations/README.md) |
 | [templates/reports](templates/reports) | [General report outline](templates/reports/general-report.md) |
 | [examples](examples) | [Self-contained brand preview](examples/brand-preview.html), with synthetic examples and no external runtime dependencies |
 | [logos](logos) | [Six-file inventory and official sources](logos/README.md), with digital and print sourcing guidance |
+
+## Download
+
+Use the [v1.5.0 release](https://github.com/UCSF-Biochem-Center-for-Advanced-Tech/cat-brand-assets/releases/tag/v1.5.0) for a pinned snapshot. Download the [ZIP](https://github.com/UCSF-Biochem-Center-for-Advanced-Tech/cat-brand-assets/archive/refs/tags/v1.5.0.zip) or [tar.gz](https://github.com/UCSF-Biochem-Center-for-Advanced-Tech/cat-brand-assets/archive/refs/tags/v1.5.0.tar.gz). Both contain the templates, styles, 24-series plot palette, six approved original logos, preview, and portable skill. Extract the whole archive to keep relative paths working.
 
 ## Use the Assets
 
@@ -21,7 +25,22 @@ Templates include a labeled placement area for a human to insert approved artwor
 
 ## Use With AI Agents
 
-ChatGPT and ChatGPT Work, Claude and Claude Code, Google Antigravity, and Codex share the same entry point. Start with [AGENTS.md](AGENTS.md), then fetch the current Notion skill and the needed files from the current authorized Git revision. Use native editable layouts for Docs, Slides or Spaces when appropriate. The HTML templates can also be adapted directly for browser-based artifacts. Platform access and preview capabilities depend on the agent and workspace.
+Start with the [portable skill folder](skills/cat-branding-and-formatting). It points to the canonical Notion guide for authorized users and supplies basic public defaults when the guide is unavailable. Keep the repository checkout or extracted release available for templates and assets. Use one repository revision per deliverable.
+
+| Agent | Setup |
+| --- | --- |
+| ChatGPT and ChatGPT Work | Ask for the CAT guide through the Notion connection. If your workspace offers skill uploads, upload a ZIP containing the portable skill folder. [ChatGPT skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) |
+| Claude | ZIP the portable skill folder and upload it through the skill or plugin interface available to you. [Claude skills](https://support.claude.com/en/articles/12512180-use-skills-in-claude) |
+| Claude Code | Copy the portable skill folder into `.claude/skills/` in your project. [Claude Code skills](https://code.claude.com/docs/en/skills) |
+| Google Antigravity | Copy the portable skill folder into `.agents/skills/` in your workspace. [Antigravity skills](https://antigravity.google/docs/ide/skills) |
+
+For upload interfaces, create a skill-only ZIP from the extracted release root:
+
+```bash
+(cd skills && zip -r ../cat-branding-and-formatting.zip cat-branding-and-formatting)
+```
+
+For a direct prompt, ask the agent to use CAT branding and format your draft with the scientific report template. Include the repository link and the Notion link if it needs them.
 
 ## Maintain
 
