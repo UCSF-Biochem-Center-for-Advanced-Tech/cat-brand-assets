@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "colors": {"navy": "#052049", "teal": "#14828C", "green": "#007242", "magenta": "#C42882"},
+  "variants": {
+    "a": { "marker": "circle", "dash": [] },
+    "b": { "marker": "square", "dash": [6, 3] },
+    "c": { "marker": "triangle-up", "dash": [1, 3] },
+    "d": { "marker": "diamond", "dash": [6, 3, 1, 3] },
+    "e": { "marker": "triangle-down", "dash": [10, 4] },
+    "f": { "marker": "plus", "dash": [6, 3, 1, 3, 1, 3] }
+  },
+  "dashUnits": "Multiples of stroke width. Use a round cap for dotted patterns.",
+  "series": [
+    ["navy", "a"], ["teal", "b"], ["green", "c"], ["magenta", "d"],
+    ["navy", "b"], ["teal", "c"], ["green", "d"], ["magenta", "e"],
+    ["navy", "c"], ["teal", "d"], ["green", "e"], ["magenta", "f"],
+    ["navy", "d"], ["teal", "e"], ["green", "f"], ["magenta", "a"],
+    ["navy", "e"], ["teal", "f"], ["green", "a"], ["magenta", "b"],
+    ["navy", "f"], ["teal", "a"], ["green", "b"], ["magenta", "c"]
+  ]
+}
