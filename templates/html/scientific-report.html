@@ -13,7 +13,14 @@
 <header class="cat-top">
   <div class="cat-wrap">
     <strong>Center for Advanced Technology</strong>
-    <nav class="cat-nav" aria-label="Page"><a href="#summary">Summary</a> <a href="#methods">Methods</a> <a href="#results">Results</a> <a href="#limitations">Limitations</a></nav>
+    <nav class="cat-nav" aria-label="Report sections">
+      <a href="#summary">Summary</a>
+      <a href="#design">Design</a>
+      <a href="#quality">QA/QC</a>
+      <a href="#preprocessing">Preprocessing</a>
+      <a href="#alignment">Alignment</a>
+      <a href="#analysis">Analysis</a>
+    </nav>
   </div>
 </header>
 <main id="main" tabindex="-1">
@@ -27,15 +34,28 @@
 </section>
 <div class="cat-wrap cat-main cat-stack">
   <section class="cat-card" id="summary">
-    <h2>Summary</h2>
+    <h2>Executive Summary</h2>
     <p>[State the aim, primary result and a caveat relevant to interpretation.]</p>
   </section>
-  <section class="cat-card" id="methods">
-    <h2>Methods</h2>
-    <p>[Describe study design, groups, sampling period, sample sizes, units, calculations and exclusions.]</p>
+  <section class="cat-card" id="design">
+    <h2>Experimental Design</h2>
+    <p>[Describe the samples, conditions, controls, counts, replicates, and relationships.]</p>
   </section>
-  <section class="cat-card" id="results">
-    <h2>Results</h2>
+  <section class="cat-card" id="quality">
+    <h2>Data QA/QC</h2>
+    <p>[Report the type, amount, and quality of data. Include yield, relevant checks, thresholds, and exceptions.]</p>
+  </section>
+  <section class="cat-card" id="preprocessing">
+    <h2>Data Preprocessing</h2>
+    <p>[Describe how raw data was filtered, transformed, or summarized. Name the tools and settings that affect the result.]</p>
+  </section>
+  <section class="cat-card" id="alignment">
+    <h2>Data Alignment</h2>
+    <p>[Describe mapping or classification, the reference or grouping scheme, assignment rates, and unresolved assignments.]</p>
+  </section>
+  <section class="cat-card" id="analysis">
+    <h2>Data Analysis</h2>
+    <p>[Describe the analysis, comparisons, and how the processed and assigned data produced the results.]</p>
     <figure aria-labelledby="chart-title">
   <figcaption id="chart-title">Illustrative Recovery by Group</figcaption>
   <p class="cat-note">Recovery (%) on a zero-based scale from 0 to 100. Synthetic group-level values.</p>
@@ -54,9 +74,7 @@
   </tbody>
 </table>
     <p class="cat-note">Template illustration. Replace both the chart and the table with checked values and provenance. Add uncertainty when applicable.</p>
-  </section>
-  <section class="cat-card" id="limitations">
-    <h2>Interpretation and Limitations</h2>
+    <h3>Interpretation and Limitations</h3>
     <p>[Interpret only what the evidence supports. Document uncertainty, missingness and relevant limits.]</p>
     <h3>Sources</h3>
     <p>[Record dataset version, protocol, source references and access information.]</p>
